@@ -1,3 +1,10 @@
+# [1.51.0](https://github.com/jplannnou/gundo-ui/compare/v1.50.0...v1.51.0) (2026-11-28)
+
+
+### Features
+
+* **widget:** allow scoped stream proof headers ([#162](https://github.com/jplannnou/gundo-ui/issues/162)) ([3bf06e1](https://github.com/jplannnou/gundo-ui/commit/3bf06e1e45115ab964bbc8aec5488f57ba875ed2))
+
 # [1.50.0](https://github.com/jplannnou/gundo-ui/compare/v1.49.1...v1.50.0) (2026-11-25)
 
 
