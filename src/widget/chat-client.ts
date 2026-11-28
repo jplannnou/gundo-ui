@@ -199,6 +199,21 @@ export interface SendMessageParams extends ChatHealthContext {
 export interface ChatClientConfig {
   apiBaseUrl: string;
   getToken: () => Promise<string | null>;
+  /**
+   * Optional, short-lived proof headers for the message stream only.
+   *
+   * They are deliberately not used for history, deletion, disclaimer or NPS:
+   * a host must opt in per active message, and the widget cannot turn a
+   * missing proof into an entitlement. The two names are fixed so a consumer
+   * cannot use this hook to smuggle arbitrary credentials to the Engine.
+   */
+  getStreamProofHeaders?: () => Promise<
+    Readonly<
+      Partial<
+        Record<'X-Firebase-AppCheck' | 'X-Gundo-Tenant-Context', string>
+      >
+    >
+  >;
   /** Logical product the conversation belongs to (session key on the Engine) */
   project?: string;
 }
@@ -206,12 +221,23 @@ export interface ChatClientConfig {
 export class ChatClient {
   constructor(private readonly config: ChatClientConfig) {}
 
-  private async headers(): Promise<Record<string, string>> {
+  private async headers(
+    includeStreamProof = false,
+  ): Promise<Record<string, string>> {
     const token = await this.config.getToken();
-    return {
+    const headers: Record<string, string> = {
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(this.config.project ? { 'X-Gundo-Project': this.config.project } : {}),
     };
+    if (!includeStreamProof || !this.config.getStreamProofHeaders)
+      return headers;
+
+    const proof = await this.config.getStreamProofHeaders();
+    for (const name of ['X-Firebase-AppCheck', 'X-Gundo-Tenant-Context'] as const) {
+      const value = proof[name];
+      if (typeof value === 'string' && value.trim()) headers[name] = value;
+    }
+    return headers;
   }
 
   private buildFormData(params: SendMessageParams): FormData {
@@ -260,7 +286,7 @@ export class ChatClient {
 
   /** Stream a message via SSE. Yields events as they arrive. */
   async *stream(params: SendMessageParams): AsyncGenerator<ChatStreamEvent> {
-    const headers = await this.headers();
+    const headers = await this.headers(true);
     const url = `${this.config.apiBaseUrl}/api/chat/stream`;
     let response: Response;
     try {
@@ -268,6 +294,11 @@ export class ChatClient {
         method: 'POST',
         headers, // no Content-Type — browser sets the multipart boundary
         body: this.buildFormData(params),
+        // A stream that carries a short-lived host proof must never follow a
+        // redirect to another origin. Hosts opt in to those proof headers only
+        // for their verified Engine origin; this keeps the transport boundary
+        // closed if that origin ever redirects unexpectedly.
+        redirect: 'error',
       });
     } catch (err) {
       throw new ChatStreamError({
