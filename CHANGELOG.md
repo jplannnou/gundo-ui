@@ -1,3 +1,10 @@
+## [1.51.1](https://github.com/jplannnou/gundo-ui/compare/v1.51.0...v1.51.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **widget:** mantiene y devuelve el foco del diálogo de Mía ([e80978c](https://github.com/jplannnou/gundo-ui/commit/e80978c060c54937bb1185839449d0cd2239766c))
+
 # [1.51.0](https://github.com/jplannnou/gundo-ui/compare/v1.50.0...v1.51.0) (2026-11-28)
 
 
