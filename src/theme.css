@@ -232,6 +232,10 @@
   --ui-duration-reveal: 400ms;
   /* Learn system — attention pulses (FeatureHighlight badge) */
   --ui-duration-highlight: 500ms;
+  /* Una vuelta de un spinner de acción en curso (Button loading). Va con
+     `--ui-easing-linear`: un giro continuo no acelera ni frena. */
+  --ui-duration-spin: 1000ms;
+  --ui-easing-linear: linear;
   --ui-easing-in: cubic-bezier(0.4, 0, 1, 1);
   --ui-easing-out: cubic-bezier(0, 0, 0.2, 1);
   --ui-easing-in-out: cubic-bezier(0.4, 0, 0.2, 1);
