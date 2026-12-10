@@ -1,5 +1,5 @@
 import '../ui-classes.css';
-import { useState, useRef, useEffect, useId, type ReactNode, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useState, useRef, useEffect, useId, type ReactNode, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { MessageCircle, X, Clock, MessageSquarePlus, Maximize2 } from 'lucide-react';
 import { ChatClient, type ChatClientConfig, type ChatHealthContext } from './chat-client';
@@ -64,9 +64,20 @@ export interface GundoWidgetProps {
  */
 export const GUNDO_WIDGET_OPEN_EVENT = 'gundo-widget:open';
 
+function isRenderedFocusTarget(element: HTMLElement | null): element is HTMLElement {
+  return Boolean(
+    element?.isConnected &&
+    element.getClientRects().length &&
+    getComputedStyle(element).visibility === 'visible' &&
+    !element.closest('[aria-hidden="true"], [inert]'),
+  );
+}
+
 export interface GundoWidgetOpenEventDetail {
   /** Message to auto-send on open (rendered as the user's own message). */
   message?: string;
+  /** The host control to focus when the panel closes. */
+  opener?: HTMLElement;
 }
 
 const TAB_LABELS: Record<GundoWidgetSection, string> = {
@@ -124,6 +135,7 @@ export function GundoWidget({
   const [queuedMessage, setQueuedMessage] = useState<{ text: string; nonce: number } | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const bubbleRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const reducedMotion = useReducedMotion();
   const baseId = useId();
 
@@ -131,7 +143,8 @@ export function GundoWidget({
     ? ['chat', 'history', 'feedback']
     : ['chat', 'history'];
 
-  const toggle = () => {
+  const toggle = (event: ReactMouseEvent<HTMLButtonElement>) => {
+    if (!open) openerRef.current = event.currentTarget;
     setOpen((o) => {
       const next = !o;
       onEvent?.(next ? 'widget_opened' : 'widget_closed', { section });
@@ -145,6 +158,14 @@ export function GundoWidget({
   useEffect(() => {
     const onOpenEvent = (e: Event) => {
       const detail = (e as CustomEvent<GundoWidgetOpenEventDetail>).detail;
+      const opener = detail?.opener ?? document.activeElement;
+      if (
+        opener instanceof HTMLElement &&
+        opener !== document.body &&
+        !panelRef.current?.contains(opener)
+      ) {
+        openerRef.current = opener;
+      }
       setSection('chat');
       setOpen(true);
       onEvent?.('widget_opened', { section: 'chat', via: 'event' });
@@ -156,15 +177,14 @@ export function GundoWidget({
     return () => window.removeEventListener(GUNDO_WIDGET_OPEN_EVENT, onOpenEvent);
   }, [onEvent]);
 
-  // Focus restore: when the panel closes (regardless of reason — Esc,
-  // bubble re-click, X button), put focus back on the bubble so keyboard
-  // users don't end up at the start of the document. The trap below only
-  // restored on Esc; clicking the X inside the panel left focus on a
-  // node that just unmounted.
+  // The host may open the panel from its navigation while the bubble is hidden.
   const wasOpenRef = useRef(false);
   useEffect(() => {
     if (wasOpenRef.current && !open) {
-      bubbleRef.current?.focus();
+      const opener = openerRef.current;
+      const destination = isRenderedFocusTarget(opener) ? opener : bubbleRef.current;
+      if (isRenderedFocusTarget(destination)) destination.focus();
+      openerRef.current = null;
     }
     wasOpenRef.current = open;
   }, [open]);
@@ -172,34 +192,38 @@ export function GundoWidget({
   // Focus trap + Esc + initial focus
   useEffect(() => {
     if (!open || !panelRef.current) return;
+    const panel = panelRef.current;
     const focusables = () =>
       Array.from(
-        panelRef.current!.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+        panel.querySelectorAll<HTMLElement>(
+          'button, input, textarea, select, a[href], [tabindex]',
         ),
-      ).filter((el) => !el.hasAttribute('aria-hidden') && el.tabIndex !== -1);
+      ).filter((el) => !el.matches(':disabled') && el.tabIndex >= 0 && isRenderedFocusTarget(el));
 
-    const first = focusables()[0];
-    first?.focus();
+    (focusables()[0] ?? panel).focus();
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
         setOpen(false);
         onEvent?.('widget_closed', { section, via: 'escape' });
-        bubbleRef.current?.focus();
         return;
       }
       if (e.key !== 'Tab') return;
       const els = focusables();
-      if (els.length === 0) return;
+      if (els.length === 0) {
+        e.preventDefault();
+        panel.focus();
+        return;
+      }
       const firstEl = els[0];
       const lastEl = els[els.length - 1];
-      const active = document.activeElement as HTMLElement | null;
-      if (e.shiftKey && active === firstEl) {
+      const active = document.activeElement;
+      const outsideTabOrder = !els.some(element => element === active);
+      if (e.shiftKey && (outsideTabOrder || active === firstEl)) {
         e.preventDefault();
         lastEl.focus();
-      } else if (!e.shiftKey && active === lastEl) {
+      } else if (!e.shiftKey && (outsideTabOrder || active === lastEl)) {
         e.preventDefault();
         firstEl.focus();
       }
@@ -267,6 +291,7 @@ export function GundoWidget({
             className="fixed bottom-24 right-5 w-[min(400px,calc(100vw-2.5rem))] h-[min(620px,calc(100vh-8rem))] supports-[height:100dvh]:h-[min(620px,calc(100dvh-8rem))] rounded-2xl overflow-hidden border gu-border-border gu-bg-surface shadow-2xl flex flex-col"
             role="dialog"
             aria-modal="true"
+            tabIndex={-1}
             aria-label={productName}
             lang={locale}
             data-gundo-widget="panel"
