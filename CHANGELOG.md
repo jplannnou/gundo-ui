@@ -1,3 +1,10 @@
+## [1.51.2](https://github.com/jplannnou/gundo-ui/compare/v1.51.1...v1.51.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** sube cross-spawn, minimatch, parse5 y semver a versiones parcheadas ([#167](https://github.com/jplannnou/gundo-ui/issues/167)) ([6ae45f4](https://github.com/jplannnou/gundo-ui/commit/6ae45f4d469ca580301a6fce4d7518732663f8d5))
+
 ## [1.51.1](https://github.com/jplannnou/gundo-ui/compare/v1.51.0...v1.51.1) (2026-12-10)
 
 
