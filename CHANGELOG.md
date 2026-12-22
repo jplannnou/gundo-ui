@@ -1,3 +1,10 @@
+## [1.51.3](https://github.com/jplannnou/gundo-ui/compare/v1.51.2...v1.51.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** es-toolkit 1.54.0 por un aviso alto ([#171](https://github.com/jplannnou/gundo-ui/issues/171)) ([ab5f087](https://github.com/jplannnou/gundo-ui/commit/ab5f087c2ea27e547beb5293025c8b02b95ba0c7))
+
 ## [1.51.2](https://github.com/jplannnou/gundo-ui/compare/v1.51.1...v1.51.2) (2026-12-21)
 
 
