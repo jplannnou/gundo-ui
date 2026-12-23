@@ -1,6 +1,6 @@
 {
   "name": "@jplannnou/gundo-ui",
-  "version": "1.51.0",
+  "version": "1.51.3",
   "packageManager": "pnpm@10.30.1",
   "type": "module",
   "main": "./dist/index.js",
@@ -102,6 +102,7 @@
   },
   "pnpm": {
     "overrides": {
+      "es-toolkit@<1.53.1": ">=1.53.1 <2",
       "undici": "7.30.1",
       "brace-expansion@1.1.15": "1.1.21",
       "brace-expansion@5.0.9": "5.0.12",

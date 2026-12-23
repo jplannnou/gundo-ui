@@ -4,6 +4,7 @@
     "local>jplannnou/renovate-config"
   ],
   "schedule": ["before 9am on monday"],
+  "automergeSchedule": ["on monday"],
   "timezone": "Europe/Madrid",
   "labels": ["dependencies"],
   "rangeStrategy": "bump",

@@ -1,3 +1,24 @@
+## [1.51.3](https://github.com/jplannnou/gundo-ui/compare/v1.51.2...v1.51.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** es-toolkit 1.54.0 por un aviso alto ([#171](https://github.com/jplannnou/gundo-ui/issues/171)) ([ab5f087](https://github.com/jplannnou/gundo-ui/commit/ab5f087c2ea27e547beb5293025c8b02b95ba0c7))
+
+## [1.51.2](https://github.com/jplannnou/gundo-ui/compare/v1.51.1...v1.51.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** sube cross-spawn, minimatch, parse5 y semver a versiones parcheadas ([#167](https://github.com/jplannnou/gundo-ui/issues/167)) ([6ae45f4](https://github.com/jplannnou/gundo-ui/commit/6ae45f4d469ca580301a6fce4d7518732663f8d5))
+
+## [1.51.1](https://github.com/jplannnou/gundo-ui/compare/v1.51.0...v1.51.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **widget:** mantiene y devuelve el foco del diálogo de Mía ([e80978c](https://github.com/jplannnou/gundo-ui/commit/e80978c060c54937bb1185839449d0cd2239766c))
+
 # [1.51.0](https://github.com/jplannnou/gundo-ui/compare/v1.50.0...v1.51.0) (2026-11-28)
 
 

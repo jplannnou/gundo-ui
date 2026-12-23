@@ -2,7 +2,7 @@ name: Renovate (all repos)
 
 on:
   schedule:
-    - cron: '0 8 * * 1'  # Every Monday 8am UTC
+    - cron: '0 8 * * *'  # A diario: los avisos de seguridad abren PR al día siguiente; lo rutinario sigue saliendo los lunes por el schedule
   workflow_dispatch:
 
 permissions:
