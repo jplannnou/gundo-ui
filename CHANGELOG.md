@@ -1,3 +1,10 @@
+# [1.52.0](https://github.com/jplannnou/gundo-ui/compare/v1.51.3...v1.52.0) (2026-12-23)
+
+
+### Features
+
+* **Button,ConfirmDialog:** loading conserva el texto, sin «Loading...» fijo ([#165](https://github.com/jplannnou/gundo-ui/issues/165)) ([69b4e40](https://github.com/jplannnou/gundo-ui/commit/69b4e404e73cefee4442a042d44b17fc340f75d7)), closes [ecom#2882](https://github.com/ecom/issues/2882)
+
 ## [1.51.3](https://github.com/jplannnou/gundo-ui/compare/v1.51.2...v1.51.3) (2026-12-22)
 
 
