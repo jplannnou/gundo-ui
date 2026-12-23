@@ -32,6 +32,21 @@
   animation: gu-toast-progress-kf linear forwards;
 }
 
+/* ── Spinner de acción en curso (Button, ConfirmDialog) ────────────────
+   Solo `transform`, y solo con movimiento permitido: fuera de
+   `no-preference` no hay regla de animación y el icono queda quieto (el
+   estado lo siguen diciendo `aria-busy` y el botón deshabilitado).
+   Duración y curva salen de tokens; el valor tras la coma es el respaldo para
+   los consumidores que replican los `--ui-*` a mano sin importar theme.css. */
+@keyframes gu-spin-kf {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gu-spin {
+    animation: gu-spin-kf var(--ui-duration-spin, 1000ms) var(--ui-easing-linear, linear) infinite;
+  }
+}
+
 /* Honour reduced-motion: fall back to a plain placeholder / no countdown. */
 @media (prefers-reduced-motion: reduce) {
   .gu-shimmer { animation: none; background-image: none; }

@@ -244,7 +244,8 @@ export const overlayGroup: ComponentDef[] = [
       { name: 'confirmLabel', type: 'string', required: false, default: "'Confirm'", description: 'Confirm button text.' },
       { name: 'cancelLabel', type: 'string', required: false, default: "'Cancel'", description: 'Cancel button text.' },
       { name: 'variant', type: "'danger' | 'primary'", required: false, default: "'primary'", description: 'Confirm button color scheme.' },
-      { name: 'loading', type: 'boolean', required: false, default: 'false', description: 'Disable buttons and show loading state.' },
+      { name: 'loading', type: 'boolean', required: false, default: 'false', description: 'Disables both buttons; the confirm button gets aria-busy and a spinner and keeps its label.' },
+      { name: 'loadingLabel', type: 'string', required: false, description: 'Optional confirm label while loading (e.g. "Borrando…"). Defaults to confirmLabel.' },
     ],
   },
   {

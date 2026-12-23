@@ -36,6 +36,21 @@
   transform: translate(-50%, -50%);
 }
 
+/* Oculto a la vista, leído por el lector de pantalla. En CSS propio (no la
+ * utilidad `sr-only` de Tailwind) por la misma razón que el resto de este
+ * archivo: no depender de que el consumidor escanee la librería. */
+.ui-btn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Tinta del botón primario. `--ui-primary-ink` es OPCIONAL: sin definir cae a
  * `--ui-surface`, que es lo que siempre se pintó (oscuro: #292E37 sobre verde
  * 6,35:1; claro: #F2F4F3 sobre #08563E 7,88:1), así que ningún consumidor que no

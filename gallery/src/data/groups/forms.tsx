@@ -154,14 +154,17 @@ export const formsGroup: ComponentDef[] = [
         <Button variant="ghost">Ghost</Button>
         <Button size="sm">Small</Button>
         <Button size="lg">Large</Button>
-        <Button loading>Loading</Button>
+        <Button loading>Save</Button>
+        <Button loading loadingText="Saving…">Save</Button>
         <Button disabled>Disabled</Button>
       </div>
     ),
     props: [
       { name: 'variant', type: "'primary' | 'secondary' | 'danger' | 'ghost'", required: false, default: "'primary'", description: 'Visual style variant.' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", required: false, default: "'md'", description: 'Button size.' },
-      { name: 'loading', type: 'boolean', required: false, default: 'false', description: 'Show loading spinner and disable interactions.' },
+      { name: 'loading', type: 'boolean', required: false, default: 'false', description: 'Disables the button, sets aria-busy and shows a spinner (static under prefers-reduced-motion). Keeps the children: the library never renders text of its own.' },
+      { name: 'loadingText', type: 'ReactNode', required: false, description: 'Optional label while loading (e.g. "Enviando…"). Defaults to the children.' },
+      { name: 'spinner', type: 'boolean', required: false, default: 'true', description: 'Show the spinner while loading.' },
       { name: 'icon', type: 'ReactNode', required: false, description: 'Icon element to render alongside text.' },
       { name: 'iconPosition', type: "'left' | 'right'", required: false, default: "'left'", description: 'Position of the icon relative to text.' },
       { name: 'children', type: 'ReactNode', required: true, description: 'Button label content.' },
