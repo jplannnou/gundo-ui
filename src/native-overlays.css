@@ -190,6 +190,9 @@
   .gu-dialog[data-kind='modal'][data-placement='bottom-sheet'] {
     margin: auto 0 0;
     width: 100%;
+    /* The size cap (`max-w-sm`, `max-w-lg`…) is for the centred dialog. Left on
+       here it stops the sheet short of the right edge between that cap and sm. */
+    max-width: 100%;
     /* Pinned to the bottom edge: its padding (1rem) absorbs the inset. */
     padding-bottom: calc(1rem + var(--gu-safe-bottom));
   }

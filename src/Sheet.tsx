@@ -3,6 +3,7 @@ import './ui-classes.css';
 import './native-overlays.css';
 import { useRef, useId, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { useCloseLabel } from './utils/useCloseLabel';
 import { useNativeDialog } from './utils/useNativeDialog';
 
 type SheetSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
@@ -17,9 +18,8 @@ interface SheetProps {
   size?: SheetSize;
   className?: string;
   /**
-   * Accessible name of the X button. The design system has no i18n of its own,
-   * so consumers pass a localized string (e.g. `closeLabel={t('common.close')}`).
-   * Defaults to English.
+   * Accessible name of the X button. Defaults to «Close» in the language of
+   * `<html lang>` (see `useCloseLabel`); pass it only to say something else.
    */
   closeLabel?: string;
 }
@@ -48,9 +48,10 @@ export function Sheet({
   side = 'right',
   size = 'md',
   className = '',
-  closeLabel = 'Close',
+  closeLabel,
 }: SheetProps) {
   const titleId = useId();
+  const closeName = useCloseLabel(closeLabel);
   const descId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const { mounted, dialogProps } = useNativeDialog({ ref: dialogRef, open, onClose, exitMs: EXIT_MS });
@@ -83,7 +84,7 @@ export function Sheet({
             <button
               type="button"
               onClick={onClose}
-              aria-label={closeLabel}
+              aria-label={closeName}
               // 44x44 hit area (WCAG 2.5.5); -m-2 keeps the previous 28px layout footprint.
               className="-m-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md gu-text-text-muted gu-h-bg-surface-hover gu-h-text-text transition-colors focus-visible:outline-none focus-visible:ring-2 gu-fv-ring-focus-ring-color"
             >
