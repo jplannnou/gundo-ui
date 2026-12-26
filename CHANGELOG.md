@@ -1,3 +1,10 @@
+## [1.52.1](https://github.com/jplannnou/gundo-ui/compare/v1.52.0...v1.52.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **overlays:** nombre del botón de cerrar según el idioma y hoja inferior a todo el ancho ([#172](https://github.com/jplannnou/gundo-ui/issues/172)) ([e89a3c1](https://github.com/jplannnou/gundo-ui/commit/e89a3c1200f2ae2a58d29458efe7397c9cb3b1f7))
+
 # [1.52.0](https://github.com/jplannnou/gundo-ui/compare/v1.51.3...v1.52.0) (2026-12-23)
 
 
