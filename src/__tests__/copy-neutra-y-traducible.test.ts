@@ -149,6 +149,14 @@ const CON_CASTELLANO = new Set([
   "UploadWizard.tsx",
 ]);
 
+/**
+ * Excepción, no deuda: un diccionario trae los SIETE idiomas y elige por
+ * `<html lang>`, así que su castellano no ata a nadie al castellano. Que estén
+ * los siete lo comprueba `boton-cerrar-idioma.test.tsx`, que también monta los
+ * diálogos en cada uno.
+ */
+const DICCIONARIOS = new Set(["useCloseLabel.ts"]);
+
 describe("copy del design system", () => {
   it("encuentro los ficheros de verdad", () => {
     // Auto-validación: sin esto, un barrido roto deja todo lo de abajo pasando
@@ -173,6 +181,7 @@ describe("copy del design system", () => {
     const medidos = new Set<string>();
     for (const { rel, codigo } of FICHEROS) {
       const nombre = rel.split("/").pop()!;
+      if (DICCIONARIOS.has(nombre)) continue;
       if (literales(codigo).some((l) => CASTELLANO.test(l)))
         medidos.add(nombre);
     }

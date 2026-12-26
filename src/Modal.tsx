@@ -3,6 +3,7 @@ import './ui-classes.css';
 import './native-overlays.css';
 import { useRef, useId, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { useCloseLabel } from './utils/useCloseLabel';
 import { useNativeDialog } from './utils/useNativeDialog';
 
 type ModalSize = 'sm' | 'md' | 'lg' | 'xl';
@@ -30,9 +31,8 @@ export interface ModalProps {
   placement?: ModalPlacement;
   className?: string;
   /**
-   * Accessible name of the X button. The design system has no i18n of its own,
-   * so consumers pass a localized string (e.g. `closeLabel={t('common.close')}`).
-   * Defaults to English.
+   * Accessible name of the X button. Defaults to «Close» in the language of
+   * `<html lang>` (see `useCloseLabel`); pass it only to say something else.
    */
   closeLabel?: string;
 }
@@ -44,8 +44,9 @@ const EXIT_MS = 200;
  * A native `<dialog>` opened with `showModal()`: top layer, inert page behind it,
  * focus containment and Esc come from the platform (see `useNativeDialog`).
  */
-export function Modal({ open, onClose, title, children, size = 'md', placement = 'center', className = '', closeLabel = 'Close' }: ModalProps) {
+export function Modal({ open, onClose, title, children, size = 'md', placement = 'center', className = '', closeLabel }: ModalProps) {
   const titleId = useId();
+  const closeName = useCloseLabel(closeLabel);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const { mounted, dialogProps } = useNativeDialog({ ref: dialogRef, open, onClose, exitMs: EXIT_MS });
   const isSheet = placement === 'bottom-sheet';
@@ -72,7 +73,7 @@ export function Modal({ open, onClose, title, children, size = 'md', placement =
           <button
             type="button"
             onClick={onClose}
-            aria-label={closeLabel}
+            aria-label={closeName}
             // 44x44 hit area (WCAG 2.5.5 / HIG). The negative margin keeps the
             // layout footprint at the previous 36px so the header doesn't grow
             // and the icon stays exactly where it was.
