@@ -160,6 +160,15 @@ export interface ChatHealthContext {
   conditionDetails?: Record<string, string | number | boolean>;
 
   /**
+   * Which tests the person already has on file: yes/no only, never results.
+   * Without them the assistant can offer a test that was already taken.
+   * Health data: hosts send them only with health consent.
+   */
+  hasBloodTest?: boolean;
+  hasMicrobiotaTest?: boolean;
+  hasNutrigeneticTest?: boolean;
+
+  /**
    * Family group: the user shops for a household with several profiles. Lets the
    * assistant offer/use per-member personalization (the scanner, recommendations
    * and plan all personalize per member). The host sets these from its family
@@ -273,6 +282,10 @@ export class ChatClient {
     if (params.activePlanSummary) fd.append('activePlanSummary', params.activePlanSummary);
     if (params.activeShoppingContext)
       fd.append('activeShoppingContext', params.activeShoppingContext);
+    // Sent only when true: over multipart, 'false' is a non-empty string.
+    if (params.hasBloodTest) fd.append('hasBloodTest', 'true');
+    if (params.hasMicrobiotaTest) fd.append('hasMicrobiotaTest', 'true');
+    if (params.hasNutrigeneticTest) fd.append('hasNutrigeneticTest', 'true');
     if (params.hasFamilyGroup) fd.append('hasFamilyGroup', 'true');
     if (typeof params.familyMemberCount === 'number')
       fd.append('familyMemberCount', String(params.familyMemberCount));
