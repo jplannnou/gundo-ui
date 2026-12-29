@@ -1,3 +1,10 @@
+## [1.52.2](https://github.com/jplannnou/gundo-ui/compare/v1.52.1...v1.52.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **widget:** send which tests are already on file (yes/no) ([#173](https://github.com/jplannnou/gundo-ui/issues/173)) ([e8c13c9](https://github.com/jplannnou/gundo-ui/commit/e8c13c98de6c5316723aafa8759bfde5f1c60dcf))
+
 ## [1.52.1](https://github.com/jplannnou/gundo-ui/compare/v1.52.0...v1.52.1) (2026-12-26)
 
 
